@@ -39,8 +39,8 @@ ranges, table = score_range(
 
 ## Dataset + offline evaluation
 ```bash
-python scripts/make_dataset.py --start 100000 --end 120000 --out data/polarity.csv
-python scripts/eval.py --data data/polarity.csv --format md --out results.md
+python scripts/pipeline/make_dataset.py --start 100000 --end 120000 --out data/polarity.csv
+python scripts/pipeline/eval.py --data data/polarity.csv --format md --out results.md
 ```
 
 ## Development
@@ -53,7 +53,7 @@ pytest
 ```
 
 ## Limitations and cautions
-- Tie handling matters: use tie-aware AUC (implemented in `metrics.py` and `scripts/eval.py`) for plateaued features.
+- Tie handling matters: use tie-aware AUC (implemented in `metrics.py` and `scripts/pipeline/eval.py`) for plateaued features.
 - Leakage: parity and small-modulus artifacts can inflate PI; prefer odd-only or coprime masks when claiming signal.
 - Multiple testing: confirm stability across disjoint windows; compare against null baselines.
 - Performance: large ranges with high precision are slow; start with modest windows to explore.

@@ -5,7 +5,7 @@ This project does not require an external dataset. It **generates** everything f
 ## Option A — generate a CSV (recommended)
 
 ```bash
-python scripts/make_dataset.py \
+python scripts/pipeline/make_dataset.py \
   --start 100000 --end 120000 \
   --out data/polarity_100k_120k.csv
 ```

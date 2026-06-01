@@ -9,7 +9,7 @@ pip install -r requirements.txt
 
 ## Build a dataset
 ```bash
-python scripts/make_dataset.py --start 100000 --end 120000 --out data/polarity_100k_120k.csv
+python scripts/pipeline/make_dataset.py --start 100000 --end 120000 --out data/polarity_100k_120k.csv
 ```
 
 **What to expect**
@@ -19,7 +19,7 @@ python scripts/make_dataset.py --start 100000 --end 120000 --out data/polarity_1
 
 ## Evaluate features
 ```bash
-python scripts/eval.py --data data/polarity_100k_120k.csv --format md --out results.md
+python scripts/pipeline/eval.py --data data/polarity_100k_120k.csv --format md --out results.md
 ```
 
 This produces a Markdown table with AUC and PI (PI = 2*AUC - 1).

@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import sys
+from contextlib import nullcontext
 
 import numpy as np
 import pandas as pd
@@ -96,13 +97,16 @@ def main():
         return
 
     if args.format == "csv":
-        target = open(args.out, "w", newline="", encoding="utf-8") if args.out else sys.stdout
-        with target as f:
+        with (
+            open(args.out, "w", newline="", encoding="utf-8")
+            if args.out
+            else nullcontext(sys.stdout)
+        ) as f:
             w = csv.DictWriter(f, fieldnames=["feature", "auc", "pi"])
             w.writeheader()
             for r in rows:
                 w.writerow(r)
-        if args.out and target is not sys.stdout:
+        if args.out:
             print(f"Wrote CSV -> {args.out}")
 
 

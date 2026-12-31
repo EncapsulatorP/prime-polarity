@@ -1,11 +1,16 @@
+from __future__ import annotations
+
 import numpy as np
+
 from .sieves import prime_sieve_up_to
+
 
 def labels_for_range(start: int, end: int) -> np.ndarray:
     """Boolean labels array for n in [start, end], True if prime."""
     is_prime = prime_sieve_up_to(end)
-    labels = np.array([is_prime[n] for n in range(start, end+1)], dtype=bool)
+    labels = np.array([is_prime[n] for n in range(start, end + 1)], dtype=bool)
     return labels
+
 
 def auc_from_scores(scores: np.ndarray, labels: np.ndarray) -> float:
     """
@@ -41,13 +46,15 @@ def auc_from_scores(scores: np.ndarray, labels: np.ndarray) -> float:
     if n_pos == 0 or n_neg == 0:
         return 0.5
     sum_ranks_pos = ranks[pos].sum()
-    auc = (sum_ranks_pos - n_pos*(n_pos+1)/2.0) / (n_pos*n_neg)
+    auc = (sum_ranks_pos - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
     return float(auc)
 
-def polarity_index(auc: float) -> float:
-    return 2.0*auc - 1.0
 
-def split_windows(start: int, end: int, windows: int, window_size: int = None):
+def polarity_index(auc: float) -> float:
+    return 2.0 * auc - 1.0
+
+
+def split_windows(start: int, end: int, windows: int, window_size: int | None = None):
     """Create [start_i, end_i] windows covering [start,end]."""
     if window_size is None:
         N = end - start + 1
@@ -61,6 +68,7 @@ def split_windows(start: int, end: int, windows: int, window_size: int = None):
         if s > end:
             break
     return ranges
+
 
 def stability(pis, min_pi: float = 0.2, max_rel_var: float = 0.2) -> bool:
     """

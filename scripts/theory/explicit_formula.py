@@ -32,15 +32,15 @@ Usage examples
   python scripts/explicit_formula.py --show-components --x 100
   python scripts/explicit_formula.py --x-max 100 --K 30 --csv out.csv
 """
+
 import argparse
 import csv
 import math
-import sys
-
 
 # ---------------------------------------------------------------------------
 # Exact psi from sieve
 # ---------------------------------------------------------------------------
+
 
 def psi_table(x_max: int) -> list[float]:
     """
@@ -49,7 +49,7 @@ def psi_table(x_max: int) -> list[float]:
     """
     sieve = [True] * (x_max + 1)
     sieve[0] = sieve[1] = False
-    for p in range(2, int(x_max ** 0.5) + 1):
+    for p in range(2, int(x_max**0.5) + 1):
         if sieve[p]:
             for m in range(p * p, x_max + 1, p):
                 sieve[m] = False
@@ -75,9 +75,11 @@ def psi_table(x_max: int) -> list[float]:
 # Non-trivial zeros via mpmath
 # ---------------------------------------------------------------------------
 
+
 def load_zeros(K: int, dps: int) -> list[float]:
     """Return imaginary parts gamma_k of the first K non-trivial zeta zeros."""
     from mpmath import mp, zetazero
+
     mp.dps = max(30, dps)
     print(f"  Loading {K} non-trivial zeros via mpmath.zetazero ...", flush=True)
     gammas = []
@@ -90,6 +92,7 @@ def load_zeros(K: int, dps: int) -> list[float]:
 # ---------------------------------------------------------------------------
 # Explicit formula (pure Python / math module for speed)
 # ---------------------------------------------------------------------------
+
 
 def _zero_contribution(x: float, gamma: float) -> float:
     """
@@ -120,6 +123,7 @@ def psi_explicit(x: float, gammas: list[float]) -> float:
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -128,22 +132,40 @@ def main() -> None:
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--x-max", type=int, default=100,
-                        help="Upper limit for x in the comparison table (default: 100).")
-    parser.add_argument("--K", type=int, default=20,
-                        help="Number of non-trivial zero pairs to use (default: 20).")
-    parser.add_argument("--step", type=int, default=5,
-                        help="Step size for x in the comparison table (default: 5).")
-    parser.add_argument("--dps", type=int, default=50,
-                        help="mpmath decimal precision for zeros (default: 50).")
-    parser.add_argument("--convergence", action="store_true",
-                        help="Show how psi_approx(x) converges as K increases from 1 to K.")
-    parser.add_argument("--x", type=int, default=None,
-                        help="Single x value for --convergence and --show-components.")
-    parser.add_argument("--show-components", action="store_true",
-                        help="Print each zero's individual contribution at --x.")
-    parser.add_argument("--csv", type=str, default="",
-                        help="Write the comparison table to this CSV path.")
+    parser.add_argument(
+        "--x-max",
+        type=int,
+        default=100,
+        help="Upper limit for x in the comparison table (default: 100).",
+    )
+    parser.add_argument(
+        "--K", type=int, default=20, help="Number of non-trivial zero pairs to use (default: 20)."
+    )
+    parser.add_argument(
+        "--step", type=int, default=5, help="Step size for x in the comparison table (default: 5)."
+    )
+    parser.add_argument(
+        "--dps", type=int, default=50, help="mpmath decimal precision for zeros (default: 50)."
+    )
+    parser.add_argument(
+        "--convergence",
+        action="store_true",
+        help="Show how psi_approx(x) converges as K increases from 1 to K.",
+    )
+    parser.add_argument(
+        "--x",
+        type=int,
+        default=None,
+        help="Single x value for --convergence and --show-components.",
+    )
+    parser.add_argument(
+        "--show-components",
+        action="store_true",
+        help="Print each zero's individual contribution at --x.",
+    )
+    parser.add_argument(
+        "--csv", type=str, default="", help="Write the comparison table to this CSV path."
+    )
     args = parser.parse_args()
 
     K = args.K

@@ -1,7 +1,8 @@
 import math
+
 import numpy as np
 
-from .sieves import mobius_sieve_up_to, divisors_up_to
+from .sieves import divisors_up_to, mobius_sieve_up_to
 
 
 def fractional_part_min(x: np.ndarray) -> np.ndarray:
@@ -51,7 +52,9 @@ def mobius_twist(G_values: np.ndarray, n0: int) -> np.ndarray:
     return out
 
 
-def dirichlet_projection(G_values: np.ndarray, n0: int, modulus: int, kind: str = "odd") -> np.ndarray:
+def dirichlet_projection(
+    G_values: np.ndarray, n0: int, modulus: int, kind: str = "odd"
+) -> np.ndarray:
     """
     Simple real Dirichlet character projection for small moduli.
     Supported moduli: 4, 5, 8, 12 (demo characters).

@@ -5,6 +5,34 @@ Prime Polarity scores how well numeric generators separate primes from composite
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 
+## Proof of Annoyance
+
+*Can an LLM be annoyed by irrational questions? Or does it just get hot?*
+
+Undecided. Still computing mermaids.
+
+Two irrational rotations can give zero limiting correlation at **511 consecutive harmonics** and reverse perfectly at the next one. Try the [offline map](examples/irrational-polarity/index.html), inspect the [argument and measured windows](examples/irrational-polarity/), or read the [Lean proof and its hypotheses](https://github.com/EncapsulatorP/EncapsulatorP.github.io/tree/4cdc5119e3990e4e1570de75aa758c83be867298/proofs/proof-of-annoyance).
+
+The new functions are available from this checkout after an editable install.
+
+```python
+from prime_polarity.harmonics import (
+    cosine_profile,
+    first_nonzero_harmonic,
+    first_perfect_harmonic,
+    rational_polarity,
+)
+
+q = 1024
+assert first_nonzero_harmonic(q) == first_perfect_harmonic(q) == 512
+assert cosine_profile(q, 511) == 0
+assert cosine_profile(q, 512) == -1
+assert cosine_profile(q, 1024) == 1
+assert rational_polarity(q) == 0
+```
+
+Here q is the positive reduced denominator of the shift. The cosine profile gives a limiting correlation between two waves. Rational polarity compares a single folded score with prime and composite labels.
+
 ## Installation
 ```bash
 pip install prime-polarity

@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof of Annoyance · Can an LLM be annoyed by irrational questions? · EncapsulatorP</title>
+<meta name="description" content="Compare two irrational rotations on primes. Test 511 zero correlations, reveal the 512th and inspect the Lean proof and Khinchin limit assumptions.">
+<meta name="theme-color" content="#091323">
+<link rel="canonical" href="https://encapsulatorp.com/treasure-hunt/proof-of-annoyance/">
+<style>
+:root{color-scheme:dark;--ink:#f0f5ff;--mut:#abbed4;--sky:#81caff;--amber:#ffb95c;--bg:#091323;--edge:#283b53;--panel:#112139}*{box-sizing:border-box}
+body{margin:auto;background:var(--bg);max-width:1140px;padding:24px clamp(16px,4vw,50px) 50px;font:17px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+a{color:var(--sky)}p{margin:6px 0 18px;max-width:870px;color:var(--mut)}strong{color:var(--ink)}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding-bottom:18px}header b,.eyebrow{color:var(--amber);font:600 13px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+header small,footer,small{color:var(--mut);font-size:14px}h1,h2,h3{line-height:1.13;margin:14px 0}h1{font-size:clamp(36px,5.1vw,62px);letter-spacing:-.045em;font-weight:690;margin-top:32px}h2{font-size:clamp(25px,3vw,33px);letter-spacing:-.03em}h3{font-size:20px}section{padding:26px 0;border-bottom:1px solid var(--edge)}
+button,select,input{color:var(--ink);background:#152841;border:1px solid #385373;border-radius:7px;padding:8px 12px;font:inherit;font-size:16px;cursor:pointer;font-variant-numeric:tabular-nums}
+button[aria-pressed=true],button:hover,button:focus-visible,select:focus,input:focus{background:#183957;border-color:var(--sky);color:var(--sky)}input{width:100px}nav{display:flex;gap:7px;flex-wrap:wrap}.mono,td{font-variant-numeric:tabular-nums}.sky,.pos{color:var(--sky)}.neg{color:var(--amber)}
+.panel{margin:18px 0;background:#0f1e33;border:1px solid var(--edge);padding:18px;border-radius:10px}
+.chart{width:100%;display:block;overflow:visible}svg text{font:15px ui-monospace,monospace;fill:var(--mut)}svg .mark{cursor:pointer}svg .mark:hover .pick,svg .mark:focus .pick{stroke:white;stroke-width:3}
+.legend{font-size:14px;display:flex;gap:18px;flex-wrap:wrap}.legend span:before{content:"●";margin-right:7px}.legend .outline:before{content:"◇"}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}.cols>div{border-left:2px solid var(--edge);padding-left:16px}.big{font-size:clamp(26px,3.5vw,42px);font-weight:650;letter-spacing:-.04em;display:block;line-height:1.3}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:16px}tbody tr{border-top:1px solid var(--edge)}td,th{padding:10px 9px}th{font-weight:500;color:var(--mut);font-size:14px}td:first-child,th:first-child{text-align:left;padding-left:0}.scroll{overflow-x:auto}
+.bars{display:inline-block;width:16%;min-width:70px;height:10px;background:linear-gradient(to right,transparent 49%,#566d87 49%,#566d87 51%,transparent 51%);position:relative;vertical-align:middle}.bars i{height:8px;top:1px;position:absolute}
+caption{text-align:left}summary{cursor:pointer;color:var(--sky);padding:10px 0}.formula{font:20px Georgia,serif;color:var(--ink)}footer{margin-top:24px}#barplot{min-width:540px}#status{color:var(--ink);font-size:15px;margin:0 0 10px}.muted{color:var(--mut)}
+@media(max-width:650px){select{max-width:100%;min-width:0;font-size:14px}.chart text{font-size:26px}.chart{min-width:385px}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}body{font-size:16px}.panel{padding:12px}.cols{gap:10px}.cols>div{padding-left:8px}.cols small{font-size:12px}.big{font-size:clamp(16px,5.2vw,23px)}td{font-size:14px}button{font-size:15px}.legend{font-size:13px}header{gap:5px}}
+header nav{gap:15px}header a,nav.links a{text-decoration:none;font-size:15px}
+header a:hover,nav.links a:hover{text-decoration:underline}
+.ep{color:var(--ink);font-weight:750;font-size:20px;letter-spacing:-.04em}.ep span,h1 span{color:var(--sky)}
+.overture{padding:34px 0 28px;border-bottom:1px solid var(--edge)}.overture h1{margin:18px 0 26px;line-height:1.04}
+.overture .row{justify-content:flex-start;gap:22px}
+p.reply{margin:0;color:var(--amber);font-size:18px;font-weight:600}
+.instrument{display:grid;grid-template-columns:37% 1fr;align-items:center;margin:20px 0 10px;background:#0e1e32;border:1px solid #2a405a;border-radius:14px;overflow:hidden}
+.instrument figure{margin:0;padding:16px;text-align:center;background:#0b1a2d;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#dial{display:block;width:100%;max-width:330px}figcaption{font-size:14px}
+.ask{padding:24px;min-width:0}.askstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.askstats strong{font-size:clamp(34px,4.2vw,54px);line-height:1.1;display:block;font-variant-numeric:tabular-nums}
+#rho{color:var(--amber)}#frequency{accent-color:var(--amber);padding:0;margin:15px 0 0;width:100%}
+#stepper{margin-top:16px}#stepper button{font-size:15px;padding:8px 11px}#again{background:#ffbf69;color:#101723;font-weight:650}button:disabled{opacity:.5;cursor:default}
+#result{color:var(--ink);margin:14px 0 0;min-height:3em;font-size:16px}
+.notice{border-left:3px solid var(--amber);padding-left:16px;font-size:16px}.links{gap:10px 24px}.links a{font-weight:650}
+:focus-visible{outline:2px solid #ffbd60;outline-offset:3px}
+@media(max-width:720px){.instrument{grid-template-columns:1fr}.instrument figure{padding:10px}#dial{max-width:230px}.ask{padding:16px}.overture .row{gap:13px}.overture h1{font-size:clamp(32px,7vw,46px)}.wide{display:none}header nav{gap:14px}header a{font-size:14px}#result{min-height:4em}p.reply{font-size:16px}.askstats small{font-size:13px}}
+</style></head>
+<body><header><a class="ep" href="https://encapsulatorp.com/">Encapsulator<span>P</span></a>
+<nav aria-label="More on EncapsulatorP"><a href="https://encapsulatorp.com/treasure-hunt/">← Proof board &amp; quests</a><a href="#proof">Lean proof</a><a href="#window">Prime map</a></nav></header>
+<main>
+<div class="overture">
+<div class="eyebrow">Proof of Annoyance &nbsp; / &nbsp; Prime polarity</div>
+<h1>Can an LLM be annoyed by<br class="wide"> irrational questions?<br><span>Or does it just get hot?</span></h1>
+<div class="row"><nav id="answers" aria-label="Pick a verdict">
+<button data-reply="annoyed" aria-pressed="false">Annoyed</button>
+<button data-reply="hot" aria-pressed="false">Running hot</button>
+<button data-reply="mermaids" aria-pressed="true">Undecided</button>
+</nav><p class="reply" id="reply" aria-live="polite">Undecided. Still computing mermaids.</p></div>
+</div>
+<section id="test">
+<div class="eyebrow">The 512th question</div>
+<h2>How many zeros would convince you?</h2>
+<p>Take any irrational α. Add 1/q to get β. Both rotations give a uniform spread of fractional parts on the primes in the limit. Could they be independent? Ask the same question at a higher frequency k. The dial shows the possible phase differences between their cosine waves.</p>
+<div class="instrument">
+<figure>
+<svg id="dial" role="img" aria-labelledby="dial-title dial-desc" viewBox="0 0 310 294">
+<title id="dial-title">Phase differences at unit residues</title><desc id="dial-desc">Blue dots represent possible offsets. The amber mark is their horizontal mean.</desc>
+<g fill="none" stroke="#304963"><circle cx="155" cy="145" r="115"/><circle cx="155" cy="145" r="72" stroke-dasharray="2 5"/><path d="M40 145H270M155 30V260"/></g>
+<g style="font-size:13px" text-anchor="middle"><text x="155" y="16">¼</text><text x="155" y="282">¾</text><text x="15" y="150">½</text><text x="292" y="150">0</text></g>
+<g id="dots" fill="#85ceff"></g>
+<line id="meanline" x1="155" y1="145" x2="155" y2="145" stroke="#ffb95c" stroke-width="4"/>
+<circle id="point" cx="155" cy="145" r="6" stroke="#0a182a" stroke-width="2" fill="#ffb95c"/>
+</svg>
+<figcaption><span class="sky">● Offsets in turns</span> &nbsp; <span class="neg">● Mean cosine</span></figcaption>
+</figure>
+<div class="ask">
+<div class="row"><label for="shift">Shift β − α</label><select id="shift"><option value="1024">1/1024</option><option value="64">1/64</option><option value="9">1/9</option><option value="4">1/4</option><option value="2">1/2</option></select></div>
+<div class="askstats"><div><small>Question k</small><strong id="step">1</strong></div><div><small>Limiting correlation</small><strong id="rho">0</strong></div></div>
+<input id="frequency" aria-label="Harmonic number k" type="range" min="1" max="1024" value="1" step="1">
+<div class="row"><small>1</small><small id="limit">1,024</small></div>
+<nav id="stepper" aria-label="Choose a harmonic"><button id="again">Ask again</button><button id="jump">First nonzero</button><button id="full">Exact match</button><button id="restart">Reset</button></nav>
+<p aria-live="polite" id="result"></p>
+</div>
+</div>
+<details><summary>What is the dial computing?</summary>
+<p>Compare cos(2πkpα) and cos(2πkpβ) over primes p. Their phase difference is kp/q turns. For a fixed q the primes eventually sample the coprime residue classes in equal proportions. The blue dots show the distinct offsets. Each carries equal weight. The horizontal average equals the limiting correlation of the two waves.</p>
+<p>The exact fraction comes from the reduced denominator d of k/q. The answer is μ(d)/φ(d). At q = 1,024, each of the first 511 denominators still has a repeated prime factor, so μ(d) vanishes. At k = 512, d = 2 and the waves are exact opposites on every odd prime. At k = 1,024 they coincide for every integer.</p>
+<p>Try 1/9. Its first visible correlation is only −1/2. <a href="#harmonics">Explore all 1,024 shifts</a> below.</p></details>
+<noscript><p>Enable JavaScript for the dial and map. The arithmetic explanation and the Lean links are available without it.</p></noscript>
+</section>
+<section id="proof">
+<div class="eyebrow">Proof of Annoyance &nbsp; / &nbsp; Lean 4</div>
+<h2>Where the proof stops</h2>
+<p>Try to break the one-exception claim. For irrational x, take the increasing approximations x − 1/(m+1). Every term shares a rational shift with x. All of them fail independence. The theorem needs a family whose members cannot be obtained from each other by rational shifts and nonzero rational scaling.</p>
+<p>For the Shanks–Wrench approximations to Khinchin’s constant, the Lean argument takes the classical prime Fourier law and two consequences of Schanuel’s statement as inputs. It leaves the irrationality of K open. <a href="#limits">Compare the two limit orders</a>.</p>
+<p class="notice"><strong>138 theorems · zero admissions.</strong> The local Lean and Validatron checks passed with the three standard axioms. The connected service recorded a qualified local observation. It issued no production certificate.</p>
+<nav class="links" aria-label="Inspect the proof"><a id="source" href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/4cdc5119e3990e4e1570de75aa758c83be867298/proofs/proof-of-annoyance/KhinchinAudit.lean">Read the Lean source ↗</a><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/tree/4cdc5119e3990e4e1570de75aa758c83be867298/proofs/proof-of-annoyance">Replay instructions ↗</a><a href="https://github.com/EncapsulatorP/prime-polarity/blob/b5a84ec2cddf3d32bb36ae56bec7aa8ec6c5c07e/examples/irrational-polarity/notes.md">Research note ↗</a></nav></section>
+<h2>One irrational can switch sides.</h2>
+<p>Multiply each integer by α and double its distance to the nearest integer. Does this score tend to rank primes lower or higher than composites? For a fixed irrational, the long-run difference vanishes. Zoom in and the answer depends on the window.</p>
+<section id="window"><div class="eyebrow">01 &nbsp; / &nbsp; Measured windows</div>
+<h2>Move away from a fraction</h2>
+<p>Each choice adds the same irrational offset ε = √2 × 10⁻¹⁰. Select a fraction, then select a point. Orange means that the primes generally have lower scores. Blue means that they generally have higher scores.</p>
+<nav id="fractions" aria-label="Choose a rational centre"></nav>
+<div class="panel">
+<div class="row"><strong class="formula" id="alpha"></strong><div class="legend"><span>All integers</span><span class="outline">Coprime to 210</span></div></div>
+<div class="scroll"><svg class="chart" id="barplot" viewBox="0 0 940 326" aria-label="Prime polarity in successively later windows"></svg></div>
+<div class="row"><small>Window midpoint × ε &nbsp; • &nbsp; Use the menu to switch near-zero windows</small><select id="win" aria-label="Select window"></select></div>
+<div class="cols" aria-live="polite"><div><small>All integers · PI</small><span class="big" id="raw"></span></div><div><small>Coprime to 210 · PI</small><span id="wheel" class="big"></span></div><div><small>Primes counted</small><span id="num" class="big"></span></div></div>
+<p id="status"></p><small>Each of the first two windows contains 1,000,000 integers. Later windows contain 200,000. Their centres were chosen to sample a cycle. These points are separate observations.</small>
+</div>
+<details><summary>How to read prime aversion</summary><p>Let D<sub>α</sub>(n) = 2‖nα‖. Draw one prime and one composite independently and uniformly from the chosen sample. PI is the chance the prime scores higher minus the chance it scores lower. Equivalently, PI = 2 AUC − 1 with half credit for ties. Negative PI is aversion in this score orientation. Replacing D by 1 − D reverses every sign.</p><p>There is a geometric reason for the switch. Near nε = ½ the folded order of the underlying residue classes reverses. Near nε = 1 it returns. Restricted samples remove multiples of 2, 3, 5 and 7. The two samples then answer different questions.</p></details>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Matched comparisons</div><h2>Which differences remain?</h2>
+<p>All rows use the same 76,122 primes from 100,000 through 1,099,999. The last column compares within the same residue class modulo 2,310 and the same block of 100,000 consecutive integers, then averages the 4,800 comparisons equally.</p>
+<div class="scroll"><table><thead><tr><th>Coefficient</th><th>Raw PI</th><th>−0.6 &nbsp; &nbsp; 0 &nbsp; &nbsp; +0.6</th><th>Coprime to 210</th><th>Matched PI</th></tr></thead><tbody id="ranks"></tbody></table></div>
+<p><small>Small values describe this sample. Matching changes the comparison population. K is included for reference because its irrationality remains unresolved. φ denotes the golden ratio.</small></p>
+</section>
+<section id="harmonics"><div class="eyebrow">03 &nbsp; / &nbsp; Exact limiting laws</div>
+<h2>Which frequency gives the game away?</h2>
+<p>Compare any irrational α with β = α + 1/q along the primes. Each coefficient alone has limiting PI zero. Together they can be perfectly related. Choose an integer q from 1 to 1,024.</p>
+<div class="row"><nav id="qbuttons" aria-label="Example denominators"></nav><label>q &nbsp;<input id="q" required type="number" min="1" max="1024" value="9" step="1"></label></div>
+<div class="panel" aria-live="polite"><div class="row"><strong id="pair" class="formula"></strong><small>Correlation of equal cosine harmonics</small></div><div class="scroll" id="modes"></div><div class="cols"><div><small>First nonzero harmonic</small><span id="first" class="big sky"></span></div><div><small>First perfect ±1</small><span id="perfect" class="big"></span></div><div><small>First exact +1</small><span id="match" class="big"></span></div></div><p id="reveal"></p>
+<div class="row"><strong id="alone"></strong><small>Exact fraction used alone</small></div><div class="cols"><div><small>Limiting PI</small><span id="qpi" class="big"></span></div><div><small>First cosine C₁</small><span id="qc1" class="big"></span></div><div><small>Second cosine C₂</small><span id="qc2" class="big"></span></div></div>
+<small>For the exact rational 1/q, the prime law samples unit residues, while the composite law samples all residues. A zero PI can hide unequal distributions. At q = 4 every odd prime scores ½, while the limiting composite scores include 0, ½ and 1.</small></div>
+<details><summary>Why the first nonzero harmonic can be very late</summary><p>At harmonic k, let d = q / gcd(q,k). The limiting correlation is μ(d)/φ(d), where μ is the Möbius function and φ is Euler’s totient. It vanishes exactly when d has a repeated prime factor. The first visible k is q divided by the product of its distinct prime factors. A half-turn gives perfect reversal and a full turn gives equality.</p>
+<p>More generally, β = r + (u/v)α with rational r and a reduced nonzero slope u/v. Compare the v-th harmonic of β to the |u|-th of α. Use the reduced denominator of vr for q and multiply both frequencies by k. If no rational-affine relation exists, every mixed cosine test vanishes and the limiting folded phases are independent.</p></details>
+</section>
+<section id="limits"><div class="eyebrow">04 &nbsp; / &nbsp; Khinchin close-up</div><h2>Two ways of getting closer</h2>
+<p>Let A<sub>m</sub> be the positive-index Shanks–Wrench approximants, δ<sub>m</sub> = K − A<sub>m</sub> and C(t) the prime average of cos(2πpt). Read each column in the order it specifies.</p>
+<div class="scroll"><table><thead><tr><th>Quantity</th><th>Primes first</th><th>Approximation first</th></tr></thead><tbody>
+<tr><td>C(δ<sub>m</sub>)</td><td>0</td><td class="pos">+1</td></tr>
+<tr><td>C(½ + δ<sub>m</sub>)</td><td>0</td><td class="neg">−1</td></tr>
+<tr><td>C(¼ + δ<sub>m</sub>)</td><td>0</td><td>0</td></tr>
+<tr><td>C(irrational + δ<sub>m</sub>)</td><td>0</td><td>0</td></tr>
+<tr><td>Adjacent folded mean square</td><td>1/6</td><td>0</td></tr>
+</tbody></table></div>
+<p><small>The first four rows use the classical prime Fourier law. The local Lean proof of the last row also takes two consequences of complex Schanuel as inputs. The last row averages the squared difference between the two scores for A<sub>m</sub> and A<sub>m+1</sub>.</small></p>
+<details><summary>Where can an exception hide?</summary><p>For a fixed irrational coefficient y, its dependent partners are exactly r + sy with rational r and nonzero rational s. They form a countable dense set. A family of irrational coefficients with disjoint such sets can have at most one dependent member for any target. Under the two transcendence inputs, the positive approximants form such a family.</p><p>For any irrational x the approximants x − 1/(m+1) instead have an exceptional pair at every index. Strict convergence alone cannot guarantee independence.</p></details>
+</section>
+</main><footer>Sources &nbsp;·&nbsp; <a href="https://github.com/EncapsulatorP/prime-polarity">Prime Polarity</a> &nbsp;·&nbsp; <a href="https://arxiv.org/pdf/1701.00101#page=18">Prime Fourier law</a> &nbsp;·&nbsp; <a href="https://arxiv.org/pdf/1801.09160#page=24">Reduced residue sums</a> &nbsp;·&nbsp; <a href="https://www.davidhbailey.com/dhbpapers/khinchine.pdf#page=2">Khinchin series</a> &nbsp;·&nbsp; <a href="https://math.mit.edu/~drew/schanuel/">Schanuel verification</a></footer>
+<script>
+const summary=@@SUMMARY@@;
+const windows=@@WINDOWS@@;
+const Q=@@QVALUES@@;
+const el=id=>document.getElementById(id),fmt=x=>(+x>0?'+':'')+(+x).toFixed(5).replace('-','−'),color=x=>+x<0?'#ffb95c':'#81caff',score=(dest,v)=>{el(dest).textContent=fmt(v);el(dest).style.color=color(v)},num=x=>(+x).toLocaleString('en-US');
+let centre=6,win=0,arr=[];
+if (location.protocol !== "file:" && location.pathname.endsWith("/treasure-hunt/proof-of-annoyance/")) {
+    const a = document.createElement('a');
+    a.href = '../../proofs/proof-of-annoyance/KhinchinAudit.lean';
+    a.textContent = 'Download .lean ↓';
+    a.download = 'KhinchinAudit.lean';
+    el('proof').querySelector('.links').prepend(a);
+}
+function render(){
+arr=windows.filter(r=>r.alpha==='1/'+centre+'+eps');
+el('alpha').textContent='α = 1/'+centre+' + ε';
+el('fractions').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===centre));
+el('win').innerHTML=arr.map((r,i)=>'<option value="'+i+'">Window '+(i+1)+' · '+num(r.lo)+' – '+num(r.hi)+'</option>').join(''); el('win').value=win;
+const r=arr[win];score('raw',r.PI_all);score('wheel',r.PI_coprime210);el('num').textContent=num(r.prime_count);
+el('status').textContent='Integers '+num(r.lo)+' to '+num(r.hi)+'   ·   Mean cosine on primes at k = 1 is '+fmt(r.C1)+' and at k = 2 is '+fmt(r.C2)+'.';
+let svg='',Y=v=>147-213*v;
+for(let j=-2;j<=2;j++){let h=Y(j/4);svg+='<path d="M66 '+h+' H915" stroke="'+(j?'#2c425a':'#6b879e')+'"/><text x="56" y="'+(h+5)+'" text-anchor="end">'+(j/4).toFixed(2)+'</text>'}
+arr.forEach((r,i)=>{if((i===1&&win!==1)||(i===0&&win===1))return;let x=88+800*r.midpoint_drift,y=Y(r.PI_all),z=Y(r.PI_coprime210),c=color(r.PI_all);
+svg+='<g tabindex="0" role="button" aria-label="Window '+(i+1)+' PI '+fmt(r.PI_all)+'" class="mark" data-index="'+i+'"><rect x="'+(x-27)+'" width="54" height="285" rx="7" fill="'+(i===win?'#213b57':'transparent')+'"/><path d="M'+x+' 147 V'+y+'" stroke="'+c+'" stroke-width="4"/><circle class="pick" cx="'+x+'" cy="'+y+'" r="7" fill="'+c+'"/><path d="M'+x+' '+(z-6)+'l6 6 -6 6 -6 -6Z" fill="#091323" stroke="#f0f5ff" stroke-width="2"/><text text-anchor="middle" x="'+x+'" y="310">'+(+r.midpoint_drift).toFixed(2)+'</text></g>'});
+el('barplot').innerHTML=svg;el('barplot').querySelectorAll('g').forEach(g=>{const pick=()=>{win=+g.dataset.index;render()};g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();el('barplot').querySelector('[data-index="'+win+'"]').focus()}}});
+}
+function button(parent,q,txt,click){let b=document.createElement('button');b.dataset.q=q;b.textContent=txt;b.onclick=click;el(parent).append(b)}
+for(let q of [6,3,2,4,11])button('fractions',q,'1/'+q+' + ε',()=>{centre=q;render()});
+el('win').onchange=()=>{win=+el('win').value;render()};render();
+const names=['1/6 + ε','1/2 + ε','1/4 + ε','1/11 + ε','1/3 + ε','√2','φ','π','e','ln 2','K · unresolved'];
+el('ranks').innerHTML=summary.map((r,i)=>({...r,label:names[i]})).sort((a,b)=>a.PI_all-b.PI_all).map(r=>{let v=+r.PI_all*80;return '<tr><td>'+r.label+'</td><td style="color:'+color(v)+'">'+fmt(r.PI_all)+'</td><td><span style="width:100%" class="bars"><i style="left:'+(50+Math.min(0,v))+'%;width:'+Math.abs(v)+'%;background:'+color(v)+'"></i></span></td><td>'+fmt(r.PI_coprime210)+'</td><td>'+fmt(r.PI_match2310_10blocks)+'</td></tr>'}).join('');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function modes(){
+let q=+el('q').value;if(!Number.isInteger(q)||q<1||q>1024)return;
+el('qbuttons').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===q));
+let v=Q[q-1],f=k=>Q[q/gcd(q,k)-1][1],k=1;while(f(k)==='0')k++;
+let perfect=q/gcd(q,2);el('first').textContent=k;el('perfect').textContent=perfect;el('match').textContent=q;el('pair').textContent='α and α + 1/'+q;
+el('reveal').textContent='At harmonic '+k+' the limiting correlation is '+f(k).replace('-','−')+'. '+(q%2?'At harmonic '+q+' the waves coincide.':'At harmonic '+perfect+' the waves reverse on every odd prime.');
+el('alone').textContent='For the rational coefficient 1/'+q+' alone';
+['qpi','qc1','qc2'].forEach((id,i)=>{el(id).textContent=v[i].replace('-','−');el(id).style.color=v[i]==='0'?'#f0f5ff':v[i].startsWith('-')?'#ffb95c':'#81caff'});
+let ks=Array.from(new Set([1,2,3,4,5,6,7,8,9,k,perfect,q])).sort((a,b)=>a-b);
+el('modes').innerHTML='<table><thead><tr><th>k</th>'+ks.map(j=>'<th>'+j+'</th>').join('')+'</tr></thead><tbody><tr><td>ρ</td>'+ks.map(j=>'<td class="'+(f(j)==='0'?'muted':f(j).startsWith('-')?'neg':'pos')+'">'+f(j).replace('-','−')+'</td>').join('')+'</tr></tbody></table>';
+}
+for(let q of [2,4,6,9,18,25,64,1024])button('qbuttons',q,'1/'+q,()=>{el('q').value=q;modes()});
+el('q').oninput=modes;el('q').onchange=()=>{if(!el('q').checkValidity()||!el('q').value)el('q').value=9;modes()};modes();
+// The dial is an exact arithmetic demonstration. It never requests device sensors.
+const replies = {
+    annoyed: "I don’t feel annoyed. Try asking the same question 511 more times.",
+    hot: "The hardware can warm up. The dial measures correlation. There’s no temperature sensor here.",
+    mermaids: "Undecided. Still computing mermaids."
+};
+for (const button of el('answers').querySelectorAll('button')) {
+    button.onclick = () => {
+        for (const peer of button.parentElement.children) peer.setAttribute('aria-pressed', String(peer === button));
+        el('reply').textContent = replies[button.dataset.reply];
+    };
+}
+function explain(k, q, first, correlation) {
+    if (k === q) return 'Perfect agreement. The shift is now a whole turn for every integer. The two waves coincide.';
+    if (correlation === '-1') return 'Perfect reversal. Every odd prime puts the waves half a turn apart. Their dependence was there from the start.';
+    if (correlation !== '0') return 'The relation is visible. The correlation is ' + correlation.replace('-', '−') + '. Keep going until the waves coincide.';
+    if (k < first) return 'Zero so far. The first ' + k + (k === 1 ? ' test gives' : ' tests give') + ' no evidence of correlation. Would you stop here?';
+    return 'Back to zero at this frequency. A previous question already exposed the relation.';
+}
+function drawDial() {
+    const q = Number(el('shift').value);
+    const slider = el('frequency');
+    slider.max = q;
+    const k = Number(slider.value);
+    const d = q / gcd(k, q);
+    const answer = Q[d - 1][1];
+    const value = answer.split('/').map(Number).reduce((a,b) => a / b);
+    // Multiplication by k/gcd(q,k) permutes the units modulo d.
+    const marks = document.createDocumentFragment();
+    for (let r = 0; r < d; r++) {
+        if (gcd(r, d) !== 1) continue;
+        const t = 2 * Math.PI * r / d;
+        const point = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        point.setAttribute('cx', 155 + 115 * Math.cos(t));
+        point.setAttribute('cy', 145 - 115 * Math.sin(t));
+        point.setAttribute('r', d <= 2 ? 10 : d <= 12 ? 6 : d <= 128 ? 3.5 : 1.8);
+        marks.append(point);
+    }
+    el('dots').replaceChildren(marks);
+    el('point').setAttribute('cx', 155 + 115 * value);
+    el('meanline').setAttribute('x2', 155 + 115 * value);
+    el('rho').textContent = answer === '1' ? '+1' : answer.replace('-', '−');
+    el('step').textContent = num(k);
+    el('limit').textContent = num(q);
+    el('again').disabled = k === q;
+    let first = 1;
+    while (Q[q / gcd(first, q) - 1][1] === '0') first++;
+    el('jump').onclick = () => ask(first);
+    el('result').textContent = explain(k, q, first, answer);
+    el('dial-desc').textContent = 'Harmonic ' + k + ' for shift 1/' + q + '. The mean cosine is ' + answer + '.';
+}
+function ask(k) { el('frequency').value = k; drawDial(); }
+el('frequency').oninput = drawDial;
+el('shift').onchange = () => ask(1);
+el('again').onclick = () => ask(Number(el('frequency').value) + 1);
+el('full').onclick = () => ask(Number(el('shift').value));
+el('restart').onclick = () => ask(1);
+drawDial();
+</script></body></html>

@@ -19,15 +19,21 @@ Usage examples
   python scripts/beatty.py --alpha 2.5 --limit 80
   python scripts/beatty.py --preset e --limit 100 --show-sequences
 """
+
 import argparse
 import sys
 
-from mpmath import mp, mpf, floor as mpfloor, phi as mphi, e as mpe, sqrt as mpsqrt, pi as mppi
-
+from mpmath import e as mpe
+from mpmath import floor as mpfloor
+from mpmath import mp, mpf
+from mpmath import phi as mphi
+from mpmath import pi as mppi
+from mpmath import sqrt as mpsqrt
 
 # ---------------------------------------------------------------------------
 # Precision
 # ---------------------------------------------------------------------------
+
 
 def set_precision(dps: int = 50) -> None:
     mp.dps = max(30, int(dps))
@@ -38,20 +44,21 @@ def set_precision(dps: int = 50) -> None:
 # ---------------------------------------------------------------------------
 
 PRESETS: dict[str, tuple] = {
-    "phi":   (lambda: mphi,          "golden ratio  phi = (1+sqrt(5))/2  ~ 1.6180339887..."),
-    "sqrt2": (lambda: mpsqrt(2),     "sqrt(2)                            ~ 1.4142135623..."),
-    "sqrt3": (lambda: mpsqrt(3),     "sqrt(3)                            ~ 1.7320508075..."),
-    "sqrt5": (lambda: mpsqrt(5),     "sqrt(5)                            ~ 2.2360679774..."),
-    "sqrt6": (lambda: mpsqrt(6),     "sqrt(6)                            ~ 2.4494897427..."),
-    "e":     (lambda: mpe,           "Euler's number e                   ~ 2.7182818284..."),
-    "pi":    (lambda: mppi,          "pi                                 ~ 3.1415926535..."),
-    "sqrt7": (lambda: mpsqrt(7),     "sqrt(7)                            ~ 2.6457513110..."),
+    "phi": (lambda: mphi, "golden ratio  phi = (1+sqrt(5))/2  ~ 1.6180339887..."),
+    "sqrt2": (lambda: mpsqrt(2), "sqrt(2)                            ~ 1.4142135623..."),
+    "sqrt3": (lambda: mpsqrt(3), "sqrt(3)                            ~ 1.7320508075..."),
+    "sqrt5": (lambda: mpsqrt(5), "sqrt(5)                            ~ 2.2360679774..."),
+    "sqrt6": (lambda: mpsqrt(6), "sqrt(6)                            ~ 2.4494897427..."),
+    "e": (lambda: mpe, "Euler's number e                   ~ 2.7182818284..."),
+    "pi": (lambda: mppi, "pi                                 ~ 3.1415926535..."),
+    "sqrt7": (lambda: mpsqrt(7), "sqrt(7)                            ~ 2.6457513110..."),
 }
 
 
 # ---------------------------------------------------------------------------
 # Core functions
 # ---------------------------------------------------------------------------
+
 
 def beatty_sequence(alpha, limit: int) -> list[int]:
     """Return sorted list of floor(n*alpha) for n = 1, 2, ... while the value <= limit."""
@@ -79,7 +86,7 @@ def count_appearances(alpha, limit: int):
     """
     beta = alpha / (alpha - 1)
     seq_a = set(beatty_sequence(alpha, limit))
-    seq_b = set(beatty_sequence(beta,  limit))
+    seq_b = set(beatty_sequence(beta, limit))
 
     counts = {k: int(k in seq_a) + int(k in seq_b) for k in range(1, limit + 1)}
     return counts, seq_a, seq_b, beta
@@ -88,6 +95,7 @@ def count_appearances(alpha, limit: int):
 # ---------------------------------------------------------------------------
 # Display helpers
 # ---------------------------------------------------------------------------
+
 
 def _strip(seq_a: set, seq_b: set, limit: int, width: int = 10) -> str:
     """
@@ -104,9 +112,9 @@ def _strip(seq_a: set, seq_b: set, limit: int, width: int = 10) -> str:
         elif in_b and not in_a:
             label = "B"
         elif in_a and in_b:
-            label = "!"   # should never happen for valid irrational alpha
+            label = "!"  # should never happen for valid irrational alpha
         else:
-            label = "?"   # missing
+            label = "?"  # missing
         row.append(f"{k:>4}{label}")
         if len(row) == width:
             lines.append("  " + "  ".join(row))
@@ -120,6 +128,7 @@ def _strip(seq_a: set, seq_b: set, limit: int, width: int = 10) -> str:
 # Main
 # ---------------------------------------------------------------------------
 
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -127,9 +136,7 @@ def main() -> None:
             "beta = alpha/(alpha-1), B(alpha) and B(beta) partition the positive integers."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="\n".join(
-            f"  {k:8s}  {PRESETS[k][1]}" for k in PRESETS
-        ),
+        epilog="\n".join(f"  {k:8s}  {PRESETS[k][1]}" for k in PRESETS),
     )
     parser.add_argument(
         "--alpha",
@@ -187,7 +194,7 @@ def main() -> None:
     # ---- header ----
     print(f"alpha  = {alpha_label}")
     print(f"       ~ {float(alpha):.15f}")
-    print(f"beta   = alpha / (alpha - 1)")
+    print("beta   = alpha / (alpha - 1)")
     print(f"       ~ {float(beta):.15f}")
     check = float(1 / alpha + 1 / beta)
     print(f"1/alpha + 1/beta = {check:.15f}  (expected 1.0, error = {abs(check - 1.0):.2e})")
@@ -201,19 +208,19 @@ def main() -> None:
     for k, c in counts.items():
         by_count[c].append(k)
 
-    n_once    = len(by_count[1])
-    n_missed  = len(by_count[0])
+    n_once = len(by_count[1])
+    n_missed = len(by_count[0])
     n_doubled = len(by_count[2])
 
     print(f"Integers 1..{limit}  appearing in exactly one sequence : {n_once}")
     if n_missed:
         print(f"  Missed  (in neither sequence) : {n_missed}  -> {by_count[0]}")
     else:
-        print(f"  Missed  (in neither sequence) : 0")
+        print("  Missed  (in neither sequence) : 0")
     if n_doubled:
         print(f"  Doubled (in both  sequences)  : {n_doubled}  -> {by_count[2]}")
     else:
-        print(f"  Doubled (in both  sequences)  : 0")
+        print("  Doubled (in both  sequences)  : 0")
 
     print()
     if n_once == limit:

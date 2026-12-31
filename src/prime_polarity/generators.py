@@ -1,4 +1,6 @@
-from mpmath import mp, zeta, pi
+from __future__ import annotations
+
+from mpmath import mp, pi, zeta
 
 
 def set_precision(dps: int = 50):
